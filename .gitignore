@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS and editors
+.DS_Store
+.vscode/
+.ipynb_checkpoints/
+
+# Market data (keep raw and processed datasets out of Git)
+data/raw/*
+data/processed/*
+data/external/*
+
+# Logs and generated reports
+logs/*
+reports/figures/*
+reports/outputs/*
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
