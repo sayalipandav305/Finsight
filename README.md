@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 
 # FinSight
 
@@ -36,4 +36,3 @@ Under Development.
 =======
 # Finsight
 Financial Intelligence and Risk Analytics Platform for Indian Stock Market
->>>>>>> 659265512097dd8c6fc62f60f144ffb30ae38e86
