@@ -1,13 +1,12 @@
 
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 import pandas as pd
 
-from config.settings import RAW_DATA_DIR, PROCESSED_DATA_DIR
-
+from config.settings import PROCESSED_DATA_DIR, RAW_DATA_DIR
 
 # ==================================================
 # 1. LOGGING CONFIGURATION
@@ -324,11 +323,7 @@ def run_preprocessing():
 
         except Exception as error:
 
-            logger.exception(
-                "Failed to process %s: %s",
-                file.name,
-                error
-            )
+            logger.exception("Failed to process %s", file.name)
 
             failed_files.append({
                 "file": file.name,
@@ -381,7 +376,7 @@ def run_preprocessing():
         "project": "FinSight",
 
         "generated_at_utc": datetime.now(
-            timezone.utc
+            UTC
         ).isoformat(),
 
         "total_files": len(files),

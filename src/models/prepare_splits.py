@@ -1,6 +1,6 @@
-import pandas as pd
 from pathlib import Path
 
+import pandas as pd
 
 # --------------------------------------------------
 # FINSIGHT - CHRONOLOGICAL DATA SPLITTING
@@ -34,12 +34,6 @@ def prepare_splits():
     train_months = round(total_months * 0.70)
     validation_months = round(total_months * 0.15)
 
-    # Remaining months go to testing
-    test_months = (
-        total_months
-        - train_months
-        - validation_months
-    )
 
     # 4. Establish chronological boundaries
     train_end = months[train_months - 1]

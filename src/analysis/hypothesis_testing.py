@@ -1,8 +1,9 @@
 
-import pandas as pd
-import numpy as np
-from scipy import stats
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import stats
 
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

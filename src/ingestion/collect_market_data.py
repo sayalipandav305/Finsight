@@ -2,18 +2,17 @@
 import json
 import logging
 import re
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 
 import pandas as pd
 import yfinance as yf
 
 from config.settings import (
-    DEFAULT_TICKERS,
     BENCHMARK_TICKER,
+    DEFAULT_TICKERS,
     HISTORY_PERIOD,
-    RAW_DATA_DIR,
     LOG_DIR,
+    RAW_DATA_DIR,
 )
 
 # --------------------------------------------------
@@ -150,7 +149,7 @@ def download_stock_data(
 
     # Store retrieval metadata.
     retrieved_at = datetime.now(
-        timezone.utc
+        UTC
     ).isoformat()
 
     df["Source"] = "Yahoo Finance"
@@ -220,7 +219,7 @@ def run_data_collection():
         "project": "FinSight",
         "source": "Yahoo Finance",
         "generated_at_utc": datetime.now(
-            timezone.utc
+            UTC
         ).isoformat(),
         "total_tickers": len(TICKERS),
         "successful": successful,

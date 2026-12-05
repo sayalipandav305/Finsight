@@ -4,8 +4,6 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-
 
 # ============================================================
 # FINSIGHT - FINANCIAL INSIGHTS DASHBOARD
@@ -24,6 +22,8 @@ CUMULATIVE_FILE = OUTPUT_DIR / "cumulative_returns.csv"
 DASHBOARD_FILE = OUTPUT_DIR / "finsight_financial_dashboard.html"
 
 BENCHMARK = "^NSEI"
+
+FINAL_TEST_FILE = OUTPUT_DIR / "final_test_metrics.csv"
 
 
 def load_data():
@@ -337,6 +337,126 @@ def create_insights(stocks, benchmark_return):
     return insights
 
 
+
+
+def create_ml_section():
+    """Create ML model evaluation charts and comparison table."""
+
+    if not FINAL_TEST_FILE.exists():
+        return """
+        <section class="panel">
+            <h2>Machine Learning Evaluation</h2>
+            <p>ML evaluation results are currently unavailable.</p>
+        </section>
+        """
+
+    results = pd.read_csv(FINAL_TEST_FILE)
+
+    required = ["Model", "MAE", "RMSE", "Directional_Accuracy"]
+    missing = [col for col in required if col not in results.columns]
+
+    if missing:
+        raise ValueError(f"Missing ML evaluation columns: {missing}")
+
+    from plotly.offline import plot
+
+    error_data = results.melt(
+        id_vars="Model",
+        value_vars=["MAE", "RMSE"],
+        var_name="Metric",
+        value_name="Error"
+    )
+
+    error_fig = px.bar(
+        error_data,
+        x="Model",
+        y="Error",
+        color="Metric",
+        barmode="group",
+        title="ML Model Prediction Error - Final Test Set",
+        labels={"Error": "Error (percentage points)"}
+    )
+
+    directional = results.dropna(
+        subset=["Directional_Accuracy"]
+    ).copy()
+
+    direction_fig = px.bar(
+        directional,
+        x="Model",
+        y="Directional_Accuracy",
+        title="Directional Accuracy - Final Test Set",
+        labels={"Directional_Accuracy": "Directional Accuracy (%)"}
+    )
+
+    direction_fig.add_hline(
+        y=50,
+        line_dash="dash",
+        annotation_text="50% reference"
+    )
+
+    table = results.to_html(
+        index=False,
+        classes="ml-table",
+        float_format=lambda x: f"{x:.2f}",
+        na_rep="N/A",
+        border=0
+    )
+
+    error_html = plot(
+        error_fig,
+        output_type="div",
+        include_plotlyjs=False
+    )
+
+    direction_html = plot(
+        direction_fig,
+        output_type="div",
+        include_plotlyjs=False
+    )
+
+    return f"""
+    <section class="panel">
+        <h2>Machine Learning Model Evaluation</h2>
+        <p>
+            Out-of-sample final test results comparing machine learning
+            models against simple historical and zero-return baselines.
+        </p>
+
+        <div class="grid">
+            <div class="chart">{error_html}</div>
+            <div class="chart">{direction_html}</div>
+        </div>
+
+        <h3>Final Test Performance Comparison</h3>
+        {table}
+
+        <h3>Interpretation and Limitations</h3>
+        <ul>
+            <li>
+                Historical Mean Baseline achieved the lowest MAE and RMSE.
+            </li>
+            <li>
+                Random Forest achieved the highest directional accuracy
+                at approximately 57.50%.
+            </li>
+            <li>
+                No machine learning model consistently outperformed
+                the simple baselines across all evaluation metrics.
+            </li>
+            <li>
+                Directional accuracy measures the percentage of correctly
+                predicted return directions, not prediction magnitude.
+            </li>
+            <li>
+                Historical relationships may not persist in future
+                market conditions. These results are not investment advice.
+            </li>
+        </ul>
+    </section>
+    """
+
+
 def build_dashboard(df, cumulative):
 
     stocks = df[df["Ticker"] != BENCHMARK].copy()
@@ -393,6 +513,8 @@ def build_dashboard(df, cumulative):
         title="NIFTY 50 vs Stock Universe Average",
         yaxis_title="Percentage (%)",
     )
+
+    ml_section_html = create_ml_section()
 
     # HTML dashboard
     from plotly.offline import plot
@@ -581,6 +703,8 @@ body {{
 <section class="panel chart">
     {charts[6]}
 </section>
+
+{ml_section_html}
 
 <section class="panel insights">
     <h2>Automated Financial Insights</h2>

@@ -1,9 +1,7 @@
 
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-
 
 # ============================================================
 # FINSIGHT - STOCK SCREENING ENGINE
@@ -258,8 +256,7 @@ def save_outputs(df, insights):
         file.write("FINSIGHT - FINANCIAL INSIGHTS\n")
         file.write("=" * 50 + "\n\n")
 
-        for index, insight in enumerate(insights, start=1):
-            file.write(f"{index}. {insight}\n")
+        file.writelines(f"{index}. {insight}\n" for index, insight in enumerate(insights, start=1))
 
     print("\nCreated: stock_screening_results.csv")
     print("Created: financial_insights.txt")

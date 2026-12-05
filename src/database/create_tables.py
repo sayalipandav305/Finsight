@@ -1,6 +1,5 @@
 
 from src.database.connection import Base, engine
-from src.database import models
 
 
 def create_tables():
@@ -13,7 +12,7 @@ def create_tables():
     print("\nTables created successfully!")
 
     print("\nRegistered tables:")
-    for table_name in Base.metadata.tables.keys():
+    for table_name in Base.metadata.tables:
         print(f"- {table_name}")
 
     print("\nFinSight database schema initialized.")

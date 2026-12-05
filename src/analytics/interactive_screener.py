@@ -1,9 +1,8 @@
 
-from pathlib import Path
 import json
+from pathlib import Path
 
 import pandas as pd
-
 
 # ============================================================
 # FINSIGHT - INTERACTIVE STOCK SCREENER
