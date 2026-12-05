@@ -1,17 +1,16 @@
 
-import os
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# PostgreSQL configuration
-DB_USER = os.getenv("FINSIGHT_DB_USER", "sayalipandav")
-DB_PASSWORD = os.getenv("FINSIGHT_DB_PASSWORD", "")
-DB_HOST = os.getenv("FINSIGHT_DB_HOST", "localhost")
-DB_PORT = int(os.getenv("FINSIGHT_DB_PORT", "5432"))
-DB_NAME = os.getenv("FINSIGHT_DB_NAME", "finsight")
+from config.settings import (
+    DB_HOST,
+    DB_NAME,
+    DB_PASSWORD,
+    DB_PORT,
+    DB_USER,
+)
 
-# Build database URL safely
 database_url = URL.create(
     drivername="postgresql+psycopg",
     username=DB_USER,
@@ -21,21 +20,14 @@ database_url = URL.create(
     database=DB_NAME,
 )
 
-# Create SQLAlchemy engine
-engine = create_engine(
-    database_url,
-    pool_pre_ping=True,
-    echo=False
-)
+engine = create_engine(database_url, pool_pre_ping=True, echo=False)
 
-# Create database sessions
 SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,
-    autocommit=False
+    autocommit=False,
 )
 
-# Base class for database models
 Base = declarative_base()
 
 

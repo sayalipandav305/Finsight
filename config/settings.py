@@ -30,6 +30,12 @@ HISTORY_PERIOD = os.getenv(
     "5y"
 )
 
+# Database Configuration
+DB_USER = os.getenv("FINSIGHT_DB_USER", "")
+DB_PASSWORD = os.getenv("FINSIGHT_DB_PASSWORD", "")
+DB_HOST = os.getenv("FINSIGHT_DB_HOST", "localhost")
+DB_PORT = int(os.getenv("FINSIGHT_DB_PORT", "5432"))
+DB_NAME = os.getenv("FINSIGHT_DB_NAME", "finsight")
 DATA_DIR = PROJECT_ROOT / "data"
 
 RAW_DATA_DIR = DATA_DIR / "raw"
